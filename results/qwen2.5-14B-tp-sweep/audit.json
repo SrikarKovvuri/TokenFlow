@@ -1,0 +1,151 @@
+[
+  {
+    "controller": "14123705",
+    "gpu_job": "14123716",
+    "tp": 1,
+    "cap": 64,
+    "verified_cells": 2,
+    "expected_cells": 21,
+    "measured_requests": 36,
+    "successful_requests": 36,
+    "reported_errors": {},
+    "drain_verified": false,
+    "complete": false,
+    "missing_or_invalid": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        64
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        64
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        2,
+        32
+      ],
+      [
+        2,
+        64
+      ]
+    ],
+    "unclosed_cells": [
+      {
+        "directory": "trial-0\\c-64",
+        "recorded_statuses": {
+          "200": 64,
+          "429": 4
+        }
+      }
+    ],
+    "issues": []
+  },
+  {
+    "controller": "14123706",
+    "gpu_job": "14123976",
+    "tp": 1,
+    "cap": 16,
+    "verified_cells": 15,
+    "expected_cells": 15,
+    "measured_requests": 300,
+    "successful_requests": 300,
+    "reported_errors": {},
+    "drain_verified": true,
+    "complete": true,
+    "missing_or_invalid": [],
+    "unclosed_cells": [],
+    "issues": []
+  },
+  {
+    "controller": "14123709",
+    "gpu_job": "14123715",
+    "tp": 4,
+    "cap": 64,
+    "verified_cells": 21,
+    "expected_cells": 21,
+    "measured_requests": 1033,
+    "successful_requests": 1033,
+    "reported_errors": {},
+    "drain_verified": true,
+    "complete": true,
+    "missing_or_invalid": [],
+    "unclosed_cells": [],
+    "issues": []
+  },
+  {
+    "controller": "14123717",
+    "gpu_job": "14123723",
+    "tp": 2,
+    "cap": 64,
+    "verified_cells": 21,
+    "expected_cells": 21,
+    "measured_requests": 1276,
+    "successful_requests": 1276,
+    "reported_errors": {},
+    "drain_verified": true,
+    "complete": true,
+    "missing_or_invalid": [],
+    "unclosed_cells": [],
+    "issues": []
+  }
+]

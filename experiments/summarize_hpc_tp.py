@@ -67,15 +67,18 @@ def join(folder):
         for uuid in worker["uuids"]:
             samples = devices[uuid]
             measured = [r for r in samples if start <= r[0] < end]
-            idle = covered = 0.0
+            idle = covered = zero_busy = 0.0
             for left,right in zip(samples,samples[1:]):
                 dt = min(end,right[0])-max(start,left[0])
                 if dt > 0 and 0 < right[0]-left[0] <= 2:
                     # Approximate the preceding interval using the busy-time sample.
                     covered += dt
                     idle += dt*(1-right[1]/100)
+                    if right[1] == 0:
+                        zero_busy += dt
             row = dict(base,uuid=uuid,gpu_samples=len(measured),gpu_observed_s=covered,
-                       gpu_coverage_fraction=covered/(end-start),gpu_idle_est_s=idle if covered else None)
+                       gpu_coverage_fraction=covered/(end-start),gpu_idle_est_s=idle if covered else None,
+                       gpu_zero_busy_sample_s=zero_busy if covered else None)
             if measured:
                 row.update(gpu_util_pct_mean=statistics.mean(r[1] for r in measured),
                            memory_util_pct_mean=statistics.mean(r[2] for r in measured),

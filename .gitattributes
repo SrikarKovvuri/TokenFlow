@@ -1,1 +1,2 @@
 scripts/hpc-*.sh text eol=lf
+scripts/two-gpu-*.sh text eol=lf

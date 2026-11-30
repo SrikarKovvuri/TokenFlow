@@ -51,11 +51,25 @@ def audit(folder):
         successes += good
     release = folder/"release.json"
     drained = release.exists() and json.loads(release.read_text())["job"]==worker["gpu_job"]
+    partial = []
+    for file in sorted(folder.glob("trial-*/c-*/requests.jsonl")):
+        if (file.parent/"summary.json").exists():
+            continue
+        counts = {}
+        with file.open() as handle:
+            for line in handle:
+                try:
+                    row = json.loads(line)
+                    status = str(row.get("http", "transport"))
+                except json.JSONDecodeError:
+                    status = "incomplete_record"
+                counts[status] = counts.get(status, 0)+1
+        partial.append(dict(directory=str(file.parent.relative_to(folder)),recorded_statuses=counts))
     return dict(controller=folder.name,gpu_job=worker["gpu_job"],tp=tp,cap=cap,verified_cells=len(passed),
                 expected_cells=len(expected),measured_requests=attempts,successful_requests=successes,
                 reported_errors=errors,drain_verified=drained,
                 complete=passed==expected and not issues and drained,
-                missing_or_invalid=sorted(expected-passed),issues=issues)
+                missing_or_invalid=sorted(expected-passed),unclosed_cells=partial,issues=issues)
 
 
 if __name__ == "__main__":
