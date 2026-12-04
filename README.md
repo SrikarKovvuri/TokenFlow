@@ -51,14 +51,30 @@ The monitoring signals have timestamps and fallbacks. Service-time estimates nee
 
 ## Local development
 
-Requires Python 3.11 or newer. From the repository root in Windows PowerShell:
+To verify a fresh installation, run `python3 scripts/verify_install.py` on macOS or Linux,
+or `python scripts\verify_install.py` on Windows. This needs Python 3.11+ with
+`venv` and access to PyPI. It builds and installs TokenFlow in a temporary environment,
+starts the real gateway, registers a loopback test worker, and runs the student
+OpenAI client through model discovery and streaming. The temporary installation
+is removed on exit. Columbia SSH, GPU allocation and generation require a separate
+live test with a cluster account.
+
+Requires Python 3.11 or newer. From the repository root on macOS or Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pytest -q
+.venv/bin/python -m uvicorn tokenflow.main:app --reload --reload-dir src
+```
+
+From the repository root on Windows (works in Command Prompt or PowerShell):
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-python -m pytest -q
-uvicorn tokenflow.main:app --reload --reload-dir src
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn tokenflow.main:app --reload --reload-dir src
 ```
 
 The development gateway listens on loopback at `http://127.0.0.1:8000`. The interactive API reference is at `/docs`. With no platform configuration it uses an in-memory registry. Keep this unauthenticated development mode on loopback. Managed mode requires separate inference and admin keys.
